@@ -14,11 +14,13 @@ Import the XML file in CodeWarrior, then select **Project > Make**.
 
 If you hit an error, it's likely due to line endings (`\r` for classic Mac OS vs. `\n`, usually POSIX). Convert `\n` to `\r`.
 Example:
-`for f in Agnesizer.c Agnesizer.xml; do
+```
+for f in Agnesizer.c Agnesizer.xml; do
   tr '\n' '\r' < "$f" > /tmp/"$f"
   doas hcopy -r /tmp/"$f" ":Agnesizer Source:$f"
   doas hattrib -t TEXT -c CWIE ":Agnesizer Source:$f"
-done`
+done
+```
 
 ## Disclaimer
 
